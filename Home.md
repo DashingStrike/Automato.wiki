@@ -14,3 +14,4 @@ To contact the authors, please use the [issues](https://github.com/DashingStrike
 * [[Misc Notes]]
 * [[Command Line Options]]
 * [[Porting]]
+* [[Getting Started with Automato and Git]]
