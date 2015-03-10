@@ -1,5 +1,4 @@
-
-### Explanation of <b><i>tol</i></b> (tolerance) value in <b>srFindImage()</b> and <b>srFindImageInRange()### </b>
+### Explanation of <b><i>tol</i></b> (tolerance) value in <b>srFindImage()</b> and <b>srFindImageInRange()</b>
 
 <b>Me:</b> Can you explain how the tolerance range works srFindImage("waterw.png", 1) . I've seen it range from 1 to 5000, how does the range work?
 
