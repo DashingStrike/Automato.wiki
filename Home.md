@@ -1,3 +1,14 @@
 Welcome to the Automato wiki!
 
-[[Scripting Reference]]
+This is documentation for editing scripts.  For general A Tale in the Desert usage and macro information, see [the ATITD Wiki](http://www.atitd.org/wiki/tale6/Jimbly%27s_Macros)
+
+This page was recently ported from a text file and the ATITD wiki, and could use some cleanup!  This wiki should be editable by anyone with a GitHub account, please help us improve our documentation!
+
+### Table of Contents
+* [[General Philosphy]]
+* [[Scripting Reference]]
+* [[User Interface]]
+* [[Common Library Functions]]
+* [[Details on automating mouse and keyboard|Automation Details]]
+* [[Misc Notes]]
+* [[Command Line Options]]
