@@ -1,8 +1,11 @@
+API for displaying a user interface can be found in the [[Scripting Reference]].
+
 The user interface is what is called "immediate mode" rather than "retained mode". This means that in order to present a consistent user interface to the user, you need to wrap a bunch of controls in a loop:
 
 ````lua
 while not done do
-  -- Code to print text to the screen and provide controls the user can interact with
+  -- Code to print text to the screen and provide controls the
+  -- user can interact with
   lsDoFrame();
   -- Code to act based on button clicks, etc. and set done if necessary.
   lsSleep(tick_delay);
