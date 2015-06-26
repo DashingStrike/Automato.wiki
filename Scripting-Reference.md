@@ -66,8 +66,11 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Sends keyboard events (up and down) for each character in the string.
 
 **void srLeftArrow()**
+
 **void srRightArrow()**
+
 **void srUpArrow()**
+
 **void srDownArrow()**
 > Sends arrow keypress events.
 
@@ -78,13 +81,22 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Send a key up event by key code
 
 **void srKeyEvent2(const char *s)**
+
 **void srLeftArrow2()**
+
 **void srRightArrow2()**
+
 **void srUpArrow2()**
+
 **void srDownArrow2()**
+
 **void srKeyDown2(int key)**
+
 **void srKeyUp2(int key)**
 > Same, but uses the Windows SendInput API, see notes below.
+
+**void srSendChars(const char *s)**
+> Sends characters with WM_CHAR instead of WM_KEY.  Depending on the application being automated this may work better or worse than **srKeyEvent** and **srKeyEvent2**, and allows sending capital/lowercase characters instead of just key presses.
 
 ### Screen Reading 
 **Vec2 srGetWindowSize()**
