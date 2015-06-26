@@ -95,7 +95,7 @@ In general, avoid when possible because chat state and settings may interfere wi
 **void srKeyUp2(int key)**
 > Same, but uses the Windows SendInput API, see notes below.
 
-**void srSendChars(const char *s)**
+**void srCharEvent(const char *s)**
 > Sends characters with WM_CHAR instead of WM_KEY.  Depending on the application being automated this may work better or worse than **srKeyEvent** and **srKeyEvent2**, and allows sending capital/lowercase characters instead of just key presses.
 
 ### Screen Reading 
