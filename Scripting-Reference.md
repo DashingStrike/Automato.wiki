@@ -278,7 +278,7 @@ See Skyfeather's OCR Notes at [Skyfeather's OCR Notes](http://www.atitd.org/wiki
 **void lsTopmost(int value)**
 > Set whether the VT window is "topmost" (appearing on top of all other windows).  Sometimes this setting can get lost, or for specific scripts it may be needed to turn it off temporarily.
 
-**{bool done, selection} lsEditBox(const char *key, int x, int y, int z, int w, int h, float xsc, float **ysc, const char *color, const char *def)
+**{bool done, selection} lsEditBox(const char *key, int x, int y, int z, int w, int h, float xsc, float ysc, const char *color, const char *def)**
 > Provide an edit box for the user to enter text into. selection returns the current contents of the box. Done is set to true when the use presses enter.
 
 **int lsGetTimer()**
@@ -289,6 +289,18 @@ See Skyfeather's OCR Notes at [Skyfeather's OCR Notes](http://www.atitd.org/wiki
 
 **void lsClipboardSet(const char *str)**
 > Sets the contents of the clipboard.
+
+**bool lsKeyDownHit(const char *key)**
+> Checks if a key has been pressed this frame in the Automato window, and eats the key press
+
+**bool lsKeyDown(const char *key)**
+> Checks if a key is currently held down in the Automato window
+
+**bool lsKeyUpHit(const char *key)**
+> Checks if a key has been released this frame in the Automato window, and consumes the key release
+
+**void lsKeyDownUnhit(const char *key)**
+> Un-consumes a key press, or, inserts a keypress to be consumed later in the frame
 
 ### luaSocket library 
 This is a 3rd party Lua module that is included in Automato to allow scripts to communicate, using HTTP, with external services.
