@@ -291,16 +291,16 @@ See Skyfeather's OCR Notes at [Skyfeather's OCR Notes](http://www.atitd.org/wiki
 > Sets the contents of the clipboard.
 
 **bool lsKeyDownHit(const char *key)**
-> Checks if a key has been pressed this frame in the Automato window, and eats the key press.  See [Supported-Key-Names].
+> Checks if a key has been pressed this frame in the Automato window, and eats the key press.  See [[Supported Key Names]].
 
 **bool lsKeyDown(const char *key)**
-> Checks if a key is currently held down in the Automato window.  See [Supported-Key-Names].
+> Checks if a key is currently held down in the Automato window.  See [[Supported Key Names]].
 
 **bool lsKeyUpHit(const char *key)**
-> Checks if a key has been released this frame in the Automato window, and consumes the key release.  See [Supported-Key-Names].
+> Checks if a key has been released this frame in the Automato window, and consumes the key release.  See [[Supported Key Names]].
 
 **void lsKeyDownUnhit(const char *key)**
-> Un-consumes a key press, or, inserts a keypress to be consumed later in the frame.  See [Supported-Key-Names].
+> Un-consumes a key press, or, inserts a keypress to be consumed later in the frame.  See [[Supported Key Names]].
 
 ### luaSocket library 
 This is a 3rd party Lua module that is included in Automato to allow scripts to communicate, using HTTP, with external services.
