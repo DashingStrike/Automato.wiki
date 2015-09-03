@@ -15,3 +15,5 @@ To contact the authors, please use the [issues](https://github.com/DashingStrike
 * [[Command Line Options]]
 * [[Porting]]
 * [[Getting Started with Automato and Git]]
+
+Source code for Automato is available via public SVN (recommended to use TortoiseSVN): svn://www.dashingstrike.com/other/VeggieTales . Commit access available to anyone who asks.  Might move it to GitHub someday, but external dependencies and Git don't work as magically as SVN.
