@@ -153,65 +153,37 @@ In general, avoid when possible because chat state and settings may interfere wi
 **[r,g,b] lsColorComponent(color)**
 > Converts a screen read color to RGB components
 
-### Text Parsing (raw API, ATITD-specific) 
-It is better to use the library functions below as they provide a higher level interface than the raw API.
-
-**region srFindInvRegion()**
-> Returns the text region enclosing the inventory/skills area.
-> Use findInventoryRegion() instead as it returns a standard Box rather than a region.
-
-**void srStripScreen()**
-**void srStripRegion(int x0, int y0, int w, int h)**
-> Removes the background color from a particular area. Used internally by the text library below.
-
-**region srFindFirstTextRegion()**
-> Finds the first text region on the screen and resets the internal iterator. Used internally by the text library below.
-
-**region srFindNextTextRegion()**
-> Returns the next region based on the internal iterator or nil. Used internally by the text library below.
-
-**parse[] srParseTextRegion(int x0, int y0, int w, int h)**
-> Finds all text in a particular part of the screen. Used internally by the text library below.
-
-**region srFindChatRegion()**
-> Returns the region enclosing the chat area.
-> Use findChat Region() instead as it returns a standard Bo rather than a region.
-
-**void srTrainTextReader(int x, int y, const char *c)**
-> Used internally by the text library below.
-
 ### Text Parsing (library, ATITD-specific) 
-See Skyfeather's OCR Notes at [Skyfeather's OCR Notes](http://www.atitd.org/wiki/tale6/User:Skyfeather/VT_OCR)
 
-**region[] findAllTextRegions()**
+**Important caveat for using these methods:**
 
-**parse findText(String s)**
+A side effect of finding text is that the image buffer gets modified to replace light yellow/brown pixels with all white pixels. You should *always* call srReadScreen() between searching for text and searching for an image. Additionally, text parsing will fail on windows like the error pane that contain vertical black bars on the same lines as text.
 
-**void stripRegion(region r)**
+**text_flag:**
+> * EXACT - requires that any matching lines exactly match the text given
+> * NOPIN - used when searching within a window that does not have a pin image
+> * REGION - modifies function to return a Box representing the region containing matching text, rather than a matching parse object
+> 
+> Flags may be combined, i.e. EXACT_NOPIN, EXACT_REGION, NOPIN_REGION, EXACT_NOPIN_REGION.
+ 
+On methods taking a window parameter, if window is not nil then only the window provided is searched, otherwise the entire screen is searched.
 
-**parse[] parseRegion(region r)**
+**parse or Box findText(String text, Box window, text_flag flag)**
+> finds first instance of _text_.
 
-**parse findTextInRegion(region r, String t)**
+**parse[] or Box[] findAllText(String text, Box window, text_flag flag)**
+> finds all instances of _text_. If REGION flag is set returns a list of windows containing _text_. If _text_ is nil returns a list of all parsed lines on the screen.
 
-**region[] findAllRegionsWithText(String t)**
-
-**parse waitForText(String t)**
+**parse or Box waitForText(String text, int timeout, String message, Box window, text_flag flag)**
+> Continuously reads the screen and waits up to _timeout_ ms for the text to appear. Displays _message_ on the Automato pane while waiting.
 
 **void waitForNoText(String t)**
 
-**region waitForRegionWithText(String t)**
-
-**parse waitForTextInRegion(Region r, String t)**
-
 **void clickText(parse p)**
+> does a safeClick on a parse object.
 
 **parse[] getChatText()**
-
-**parse[] getAllText()**
-
-**parse findTextInParse(parse[] p, String t)**
-
-
+> returns a list of parse objects representing text in the chat box
 
 ### User Interface 
 **int lsScreenX**
