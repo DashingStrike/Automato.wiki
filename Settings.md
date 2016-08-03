@@ -1,4 +1,4 @@
-When you run Automato for the first time, it will generate a `settings.txt` file.  Settings are stored as a Key/Value pair in the follwoing form:
+When you run Automato for the first time, it will generate a `settings.txt` file.  Settings are stored as a Key/Value pair in the following form:
 ```
 Pair
 	K key_name
