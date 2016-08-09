@@ -10,6 +10,7 @@ Most of the settings in there do not apply to Automato, however the following ma
 
 * `glov_settings.sound_fx` - Set to 0 to disable all sounds
 * `glov_settings.volume_sound` - Floating point sound volume between 0.0 and 1.0 (e.g. 0.5 would be half volume)
+* `no_high_dpi` - Set to 1 to disable scaling on High DPI systems (setting to 1 will make the Automato window smaller)
 * `keycode_shift`, `keycode_control`, `keycode_alt` - Rebinds which keycodes are used for the "shift" "control" and "alt" keys that scripts generally use for starting, pausing, and cancelling.  Keycodes come from [WinUser.h's Key Codes](https://msdn.microsoft.com/en-us/library/windows/desktop/dd375731(v=vs.85).aspx), some relevant ones are here:
 
 ```
