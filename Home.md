@@ -4,6 +4,8 @@ This is documentation for editing scripts.  For general A Tale in the Desert usa
 
 This page was recently ported from a text file and the ATITD wiki, and could use some cleanup!  This wiki should be editable by anyone with a GitHub account, please help us improve our documentation!
 
+Join the [Automato Discord](https://discord.gg/XVUdwy8) to interact with other scripters.
+
 To contact the authors, please use the [issues](https://github.com/DashingStrike/Automato/issues) page or find more information on the [Official Web Site](http://www.dashingstrike.com/Automato/).
 ### Table of Contents
 * [[General Philosphy]]
