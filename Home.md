@@ -18,6 +18,7 @@ To contact the authors, please use the [issues](https://github.com/DashingStrike
 * [[Porting]]
 * [[Getting Started with Automato and Git]]
 * [[Settings]]
+* [[Linux]] installation notes
 
 #### Source Code
 Source code for Automato is not required to create, edit, and maintain macros.  It is available via public SVN (recommended to use TortoiseSVN): svn://www.dashingstrike.com/other/VeggieTales . Commit access available to anyone who asks.  It might move it to GitHub someday, but external dependencies and Git don't work as magically as SVN.
