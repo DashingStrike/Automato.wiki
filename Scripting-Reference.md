@@ -62,7 +62,7 @@ The functions with neither an sr or ls prefix are lua-script library functions (
 ### Sending Keyboard Input 
 In general, avoid when possible because chat state and settings may interfere with it.
 
-**void srKeyEvent(const char *s)**
+**void srKeyEvent(string s)**
 > Sends keyboard events (up and down) for each character in the string.
 
 **void srLeftArrow()**
@@ -80,7 +80,7 @@ In general, avoid when possible because chat state and settings may interfere wi
 **void srKeyUp(int key)**
 > Send a key up event by key code
 
-**void srKeyEvent2(const char *s)**
+**void srKeyEvent2(string s)**
 
 **void srLeftArrow2()**
 
@@ -95,7 +95,7 @@ In general, avoid when possible because chat state and settings may interfere wi
 **void srKeyUp2(int key)**
 > Same, but uses the Windows SendInput API, see notes below.
 
-**void srCharEvent(const char *s)**
+**void srCharEvent(string s)**
 > Sends characters with WM_CHAR instead of WM_KEY.  Depending on the application being automated this may work better or worse than **srKeyEvent** and **srKeyEvent2**, and allows sending capital/lowercase characters instead of just key presses.
 
 ### Screen Reading 
@@ -103,24 +103,24 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Returns the capture window size. This is automated program's (e.g. ATITD's) window.
 > Call only after lsSetCaptureWindow() or askForWindow() have been called.
 
-**Vec2 srImageSize(const char *fn)**
+**Vec2 srImageSize(string fn)**
 > Returns the size in pixels of the image at a given path.
 
 **void srReadScreen()**
 > Refresh the screen buffer. Functions which search the screen use the screen as it was when this function was last called.
 > Make sure to call this before any screen searching and any time you think the screen may have changed in a way important to your script.
 
-**void srMakeImage(const char *name, int x, int y, int w, int h)**
+**void srMakeImage(string name, int x, int y, int w, int h)**
 > Create a new image 'file', referenced later by the 'name' at the given path based on the pixels found on part of the atitd screen. srMakeImage does not make a file on disk, it makes an "image" to be used for srFindImage, or displayed with srShowImageDebug (see multi_click.lua). The image "name" can be referenced in the above functions.
 
-**Vec2 srFindImage(const char *fn, int tol)**
+**Vec2 srFindImage(string fn, int tol)**
 > Search the screen for a match on a particular image and return the coordinates of its upper-left corner. lsSetCaptureWindow() or askForWindow() must have been called. This function searches the screen as it was when srReadScreen() was last called. This function finds the top-most then left-most match.
 > To find multiple matches, see findAllImages().
 
-**void srShowImageDebug(const char *fn, float x, float y, float z, float scale)**
+**void srShowImageDebug(string fn, float x, float y, float z, float scale)**
 > Show an image, such as one captured with srMakeImage, in the VT window, useful for debugging, or feedback in things like multi_click.lua.
 
-**Vec2 srFindImageInRange(const char *fn, int x0, int y0, int w, int h, int tol)**
+**Vec2 srFindImageInRange(string fn, int x0, int y0, int w, int h, int tol)**
 > Like srFindImage(), but only searches a portion of the screen.
 > This can be much faster than searching the entire screen.
 
@@ -130,21 +130,26 @@ In general, avoid when possible because chat state and settings may interfere wi
 **int srReadPixelFromBuffer(int x, int y)**
 > Similar to the above function but fetches the pixel at a location as of the last srReadScreen() call.
 
-**void srSaveLastReadScreen(const char *fn)**
+**void srSaveLastReadScreen(string fn)**
 > Save whole screen buffer to file, useful for debugging.
 
 **Vec2 srFindNearestPixel(int color, int x, int y, bool checkRgb, bool checkHue, int radius, int rgbTol, int hueTol)**
 > Returns the position of a pixel within the specified circular area which either matches the tolerance by RGB or Hue.
 > Tolerances are squared difference sums (so, range of 0 to 255*255^3, recommended around 5000, maybe less for Hue).
 
-**void lsShowScreengrab(const char *_color)**
+**void lsShowScreengrab(string color)**
 > Draws the captured screen in the VT window.
 
+**Vec2[] lsAnalyzeCustom(int minsize, int maxsize, int debug, int relevant_radius, int color_min, int color_max, bool block_avatar)**
+> Returns an array of pixel cluster positions on screen whose RGB values are between the specified mins and maxes, optionally ignoring the area around the avatar/center of the screen.  Alpha in colors is ignored.  The algorithm downsamples the image and then looks for connected clusters of pixels matching the specified colors, then combines nearly adjacent clusters, and then returns any which contain between minsize and maxsize (downsampled) pixels.  When "debug" is 1, it draws the resulting image to the Automato window, with selected pixels highlighted red, ignored pixels darkened (e.g. from block_avatar), and non-matching pixels tinted cyan-ish.  If relevant_radius is less than the whole screen, it will only scrape the party of the screen within that many pixels from the center, making it potentially much faster.  Setting this to something high, or 0 (meaning unlimited) is best for debugging.
+
 **Vec2[] lsAnalyzePapyrus(int minsize, int maxsize, int debug, int relevant_radius)**
-> Returns an array of positions on screen suspected to be papyrus.
+> Returns an array of pixel cluster positions on screen suspected to be papyrus.
+> Uses more complicated color matching logic (looking for yellows of various brightness) than can be done with lsAnalyzeCustom
 
 **Vec2[] lsAnalyzeSilt(int minsize, int maxsize, int debug, int relevant_radius)**
-> Returns an array of positions on screen suspected to be silt.
+> Returns an array of pixel cluster positions on screen suspected to be silt.
+> Equivalent to lsAnalyzeCustom(minsize, maxsize, debug, relevant_radius, 0x8D7979FF, 0xB39FA9FF, true);  In older versions the min/max colors were 0xE2D7CAFF/0xE9E4D7FF
 
 **[l,t,r,b] srGetWindowBorders(int x, int y)**
 > Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
@@ -197,7 +202,7 @@ On methods taking a window parameter, if window is not nil then only the window 
 **bool lsMouseIsDown(int button)**
 > Returns true if the given mouse button is currently being pressed by the user. 1 = Left, 2 = Middle, 3 = Right.
 
-**void lsPrintln(const char *s)**
+**void lsPrintln(string s)**
 > Print a string to the console. You can open the console from the VT main menu. Used for debugging.
 
 **bool lsShiftHeld()**
@@ -205,37 +210,37 @@ On methods taking a window parameter, if window is not nil then only the window 
 **bool lsControlHeld()**
 > Returns true if the player is currently holding the given button. Make sure to check for the user releasing the button between taking actions based on the button state.
 
-**void lsPlaySound(const char *sound)**
+**void lsPlaySound(string sound)**
 > Play an audio file at the given path.
 
-**int lsPrint(int x, int y, int z, float xsc, float ysc, const char *color, const char *str)**
+**int lsPrint(int x, int y, int z, float xsc, float ysc, string color, string str)**
 > Print text to the VT interface. Displayed when lsDoFrame() is called.
 
 **void lsFontShadow(int on)**
 > Switches to a shadowed font, this can be useful if displaying text over an image.
 
-**int lsMessageBox(const char *title, const char *msg, int buttons)**
+**int lsMessageBox(string title, string msg, int buttons)**
 > Displays a message box with an OK button (1, default), Yes (2), No (4), or Cancel (8) buttons, and returns which button is clicked.  Combine the bits to specify a set of buttons (e.g. 2+4=6 will show both "Yes" and "No" buttons).
 
-**int lsPrintWrapped(int x, int y, int z, int w, float xsc, float ysc, const char *color, const char *str)**
+**int lsPrintWrapped(int x, int y, int z, int w, float xsc, float ysc, string color, string str)**
 > Print wrapped text on the VT interface. Displayed when lsDoFrame() is called.
 
-**void lsDisplaySystemSprite(int tile, int x, int y, int z, float w, float h, const char *color)**
+**void lsDisplaySystemSprite(int tile, int x, int y, int z, float w, float h, string color)**
 > Display image on the VT interface.  tile = 1 is just a solid white box, which can be used, when combined with a color, to draw a colored box of the requested size.
 
-**bool lsButtonText(int x, int y, int z, int w, const char *color, const char *txt)**
+**bool lsButtonText(int x, int y, int z, int w, string color, string txt)**
 > Display a text button on the VT interface and return true if it was clicked. Displayed when lsDoFrame() is called.
 
-**bool lsButtonImg(int x, int y, int z, float scale, const char *color, const char *filename)**
+**bool lsButtonImg(int x, int y, int z, float scale, string color, string filename)**
 > Display an image button on the VT interface and return true if it was clicked. Displayed when lsDoFrame() is called.
 
-**bool lsCheckBox(int x, int y, int z, const char *color, const char *txt, bool value)**
+**bool lsCheckBox(int x, int y, int z, string color, string txt, bool value)**
 > Display a check box that the user can toggle. Returns the current value of the check box. Displayed when lsDoFrame() is called.
 
-**int lsDropdown(const char *key, int x, int y, int z, int w, int val)**
+**int lsDropdown(string key, int x, int y, int z, int w, int val)**
 > Display a dropdown menu of items the user can select. Returns the index currently selected. Displayed when lsDoFrame() is called.
 
-**void lsScrollAreaBegin(const char *key, int x, int y, int z, int w, int h)**
+**void lsScrollAreaBegin(string key, int x, int y, int z, int w, int h)**
 > Display a scrollable area on the VT interface.  All UI done until lsScrollAreaEnd() will be within this scrollable area.
 
 **void lsScrollAreaEnd(int h)**
@@ -250,28 +255,28 @@ On methods taking a window parameter, if window is not nil then only the window 
 **void lsTopmost(int value)**
 > Set whether the VT window is "topmost" (appearing on top of all other windows).  Sometimes this setting can get lost, or for specific scripts it may be needed to turn it off temporarily.
 
-**{bool done, selection} lsEditBox(const char *key, int x, int y, int z, int w, int h, float xsc, float ysc, const char *color, const char *def)**
+**{bool done, selection} lsEditBox(string key, int x, int y, int z, int w, int h, float xsc, float ysc, string color, string def)**
 > Provide an edit box for the user to enter text into. selection returns the current contents of the box. Done is set to true when the use presses enter.
 
 **int lsGetTimer()**
 > Returns the current time in milliseconds.
 
-**const char *lsClipboardGet()**
+**string lsClipboardGet()**
 > Returns the current contents of the clipboard.
 
-**void lsClipboardSet(const char *str)**
+**void lsClipboardSet(string str)**
 > Sets the contents of the clipboard.
 
-**bool lsKeyDownHit(const char *key)**
+**bool lsKeyDownHit(string key)**
 > Checks if a key has been pressed this frame in the Automato window, and eats the key press.  See [[Supported Key Names]].
 
-**bool lsKeyDown(const char *key)**
+**bool lsKeyDown(string key)**
 > Checks if a key is currently held down in the Automato window.  See [[Supported Key Names]].
 
-**bool lsKeyUpHit(const char *key)**
+**bool lsKeyUpHit(string key)**
 > Checks if a key has been released this frame in the Automato window, and consumes the key release.  See [[Supported Key Names]].
 
-**void lsKeyDownUnhit(const char *key)**
+**void lsKeyDownUnhit(string key)**
 > Un-consumes a key press, or, inserts a keypress to be consumed later in the frame.  See [[Supported Key Names]].
 
 ### luaSocket library 
@@ -292,7 +297,7 @@ local body, code, headers = http.request("http://www.google.com");
 **{ip, client, type[, cmd, data]} lsServerGetNextEvent(int timeout)**
 > Polls for incoming network events.  Type is "connect", "disconnect", or "data".  If type is "data", then "cmd" and "data" will also be filled in with the command and payload.
 
-**void lsServerSend(int client, int cmd, const char *data)**
+**void lsServerSend(int client, int cmd, string data)**
 > Send a message to a client (client ids can be recorded from their "connect" message handled above).
 
 ## See also
