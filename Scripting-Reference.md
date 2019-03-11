@@ -208,6 +208,7 @@ On methods taking a window parameter, if window is not nil then only the window 
 **bool lsShiftHeld()**
 **bool lsAltHeld()**
 **bool lsControlHeld()**
+**bool lsKeyHeld(int key)**
 > Returns true if the player is currently holding the given button. Make sure to check for the user releasing the button between taking actions based on the button state.
 
 **void lsPlaySound(string sound)**
@@ -257,6 +258,7 @@ On methods taking a window parameter, if window is not nil then only the window 
 
 **{bool done, selection} lsEditBox(string key, int x, int y, int z, int w, int h, float xsc, float ysc, string color, string def)**
 > Provide an edit box for the user to enter text into. selection returns the current contents of the box. Done is set to true when the use presses enter.
+> For consistent sizing relative to lsPrint, pass in 0 for legacy_h and just use xsc/ysc.
 
 **int lsGetTimer()**
 > Returns the current time in milliseconds.
