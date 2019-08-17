@@ -153,8 +153,11 @@ In general, avoid when possible because chat state and settings may interfere wi
 
 **[l,t,r,b] srGetWindowBorders(int x, int y, int color_min, int color_max, int border_width)**
 > Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
+
 > A border is defined by any pixel found in the [color_min, color_max] range (defaults to some hardcoded ATITD T8 values if not specified).
+
 > The optional border_width is added in all dimensions - pass in 3 to match ATITD T8 behavior, or leave off to get a tight/exact bounds
+
 > Use getWindowBorders() instead as it returns a standard Box rather than a bounds.
 
 **[r,g,b] lsColorComponent(color)**
@@ -168,9 +171,11 @@ A side effect of finding text is that the image buffer gets modified to replace 
 
 **text_flag:**
 > * EXACT - requires that any matching lines exactly match the text given
+
 > * NOPIN - used when searching within a window that does not have a pin image
+
 > * REGION - modifies function to return a Box representing the region containing matching text, rather than a matching parse object
-> 
+
 > Flags may be combined, i.e. EXACT_NOPIN, EXACT_REGION, NOPIN_REGION, EXACT_NOPIN_REGION.
  
 On methods taking a window parameter, if window is not nil then only the window provided is searched, otherwise the entire screen is searched.
@@ -194,7 +199,9 @@ On methods taking a window parameter, if window is not nil then only the window 
 
 ### User Interface 
 **int lsScreenX**
+
 **int lsScreenY**
+
 **Vec2 lsGetWindowSize()**
 > Width/height of the VT interface window.
 
@@ -208,8 +215,11 @@ On methods taking a window parameter, if window is not nil then only the window 
 > Print a string to the console. You can open the console from the VT main menu. Used for debugging.
 
 **bool lsShiftHeld()**
+
 **bool lsAltHeld()**
+
 **bool lsControlHeld()**
+
 **bool lsKeyHeld(int key)**
 > Returns true if the player is currently holding the given button. Make sure to check for the user releasing the button between taking actions based on the button state.
 
@@ -284,7 +294,9 @@ On methods taking a window parameter, if window is not nil then only the window 
 > Un-consumes a key press, or, inserts a keypress to be consumed later in the frame.  See [[Supported Key Names]].
 
 **void lsDrawRect(float x0, float y0, float x1, float y1, float z, int color)**
+
 **void lsDrawLine(float x0, float y0, float x1, float y1, float z, float w, float spread, int color)**
+
 **void lsDrawCircle(float x, float y, float z, float r, float spread, int color)**
 > Basic shape drawing. `spread` is how sharp of an edge it has, 0.95 is good for a firm edge, 0.1 for a blurry highlight
 
