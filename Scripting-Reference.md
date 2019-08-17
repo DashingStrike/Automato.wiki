@@ -151,8 +151,10 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Returns an array of pixel cluster positions on screen suspected to be silt.
 > Equivalent to lsAnalyzeCustom(minsize, maxsize, debug, relevant_radius, 0x8D7979FF, 0xB39FA9FF, true);  In older versions the min/max colors were 0xE2D7CAFF/0xE9E4D7FF
 
-**[l,t,r,b] srGetWindowBorders(int x, int y)**
+**[l,t,r,b] srGetWindowBorders(int x, int y, int color_min, int color_max, int border_width)**
 > Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
+> A border is defined by any pixel found in the [color_min, color_max] range (defaults to some hardcoded ATITD T8 values if not specified).
+> The optional border_width is added in all dimensions - pass in 3 to match ATITD T8 behavior, or leave off to get a tight/exact bounds
 > Use getWindowBorders() instead as it returns a standard Box rather than a bounds.
 
 **[r,g,b] lsColorComponent(color)**
@@ -280,6 +282,11 @@ On methods taking a window parameter, if window is not nil then only the window 
 
 **void lsKeyDownUnhit(string key)**
 > Un-consumes a key press, or, inserts a keypress to be consumed later in the frame.  See [[Supported Key Names]].
+
+**void lsDrawRect(float x0, float y0, float x1, float y1, float z, int color)**
+**void lsDrawLine(float x0, float y0, float x1, float y1, float z, float w, float spread, int color)**
+**void lsDrawCircle(float x, float y, float z, float r, float spread, int color)**
+> Basic shape drawing. `spread` is how sharp of an edge it has, 0.95 is good for a firm edge, 0.1 for a blurry highlight
 
 ### luaSocket library 
 This is a 3rd party Lua module that is included in Automato to allow scripts to communicate, using HTTP, with external services.
