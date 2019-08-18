@@ -151,10 +151,10 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Returns an array of pixel cluster positions on screen suspected to be silt.
 > Equivalent to lsAnalyzeCustom(minsize, maxsize, debug, relevant_radius, 0x8D7979FF, 0xB39FA9FF, true);  In older versions the min/max colors were 0xE2D7CAFF/0xE9E4D7FF
 
-**[l,t,r,b] srGetWindowBorders(int x, int y, int color_min, int color_max, int border_width)**
+**[l,t,r,b] srGetWindowBorders(int x, int y, int border_width)**
 > Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
 
-> A border is defined by any pixel found in the [color_min, color_max] range (defaults to some hardcoded ATITD T8 values if not specified).
+> A border is defined by any pixel found in the range specified by srSetWindowBorderColorRange()
 
 > The optional border_width is added in all dimensions - pass in 3 to match ATITD T8 behavior, or leave off to get a tight/exact bounds
 
@@ -162,6 +162,15 @@ In general, avoid when possible because chat state and settings may interfere wi
 
 **[r,g,b] lsColorComponent(color)**
 > Converts a screen read color to RGB components
+
+**void srSetWindowBackgroundColorRange(int color_min, int color_max)**
+> Sets the color range that is treated as window background and stripped in srStripRegion()
+
+**void srSetWindowBorderColorRange(int color_min, int color_max)**
+>Sets the colors used by srFindFirst/NextTextRegion() and srGetWindowBorders() to determine the innermost border pixels
+
+**void srSetWindowInvertColorRange(int color_min, int color_max)**
+>Sets the colors that srStripRegion/Screen() looks for to decide it should invert (and treat as background when stripping)
 
 ### Text Parsing (library, ATITD-specific) 
 
