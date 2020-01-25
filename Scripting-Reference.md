@@ -113,6 +113,9 @@ In general, avoid when possible because chat state and settings may interfere wi
 **void srMakeImage(string name, int x, int y, int w, int h)**
 > Create a new image 'file', referenced later by the 'name' at the given path based on the pixels found on part of the atitd screen. srMakeImage does not make a file on disk, it makes an "image" to be used for srFindImage, or displayed with srShowImageDebug (see multi_click.lua). The image "name" can be referenced in the above functions.
 
+**void srSaveImageDebug(string image_name, string file_name)**
+> Save an image, such as one captured with srMakeImage, to file, useful for debugging.
+
 **Vec2 srFindImage(string fn, int tol)**
 > Search the screen for a match on a particular image and return the coordinates of its upper-left corner. lsSetCaptureWindow() or askForWindow() must have been called. This function searches the screen as it was when srReadScreen() was last called. This function finds the top-most then left-most match.
 > To find multiple matches, see findAllImages().
@@ -162,6 +165,12 @@ In general, avoid when possible because chat state and settings may interfere wi
 
 **[r,g,b] lsColorComponent(color)**
 > Converts a screen read color to RGB components
+
+**[h,s,v] lsRGBAtoHSV(color)**
+> Converts a screen read color to hue (0-360), saturation (0-1) and value (0-1)
+
+**int lsHSVtoRGBA(h, s, v)**
+> Converts HSV to color (RGBA)
 
 **void srSetWindowBackgroundColorRange(int color_min, int color_max)**
 > Sets the color range that is treated as window background and stripped in srStripRegion()
