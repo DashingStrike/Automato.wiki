@@ -7,8 +7,8 @@ Automato for Linux is very new.  Information regarding any dependencies required
 * Packages: `libxtst6`
 * On Ubuntu 19.04+, `libssl1.0` is no longer included, and must be installed manually.  According to the internet, the following should work:
 ```sh
-$ wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl1.0/libssl1.0.0_1.0.2n-1ubuntu6_amd64.deb
-$ sudo dpkg -i libssl1.0.0_1.0.2n-1ubuntu6_amd64.deb
+$ wget http://archive.ubuntu.com/ubuntu/pool/main/o/openssl1.0/libssl1.0.0_1.0.2n-1ubuntu5_amd64.deb
+$ sudo dpkg -i libssl1.0.0_1.0.2n-1ubuntu5_amd64.deb
 ```
 * Note: libssl1.0 is deprecated due to security flaws, however Automato does not actively use it (just a dependency of the lua networking module, which is not currently used in any public scripts).
 
