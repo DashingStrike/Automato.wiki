@@ -327,6 +327,9 @@ Simple usage:
 ````lua
 local http = require("socket.http");
 local body, code, headers = http.request("http://www.google.com");
+
+local https = require("ssl.https");
+local body, code, headers = https.request("https://www.google.com");
 ````
 
 ### Network Server 
