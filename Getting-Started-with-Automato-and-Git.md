@@ -1,6 +1,6 @@
 ## General prerequisites
 * GitHub account
-* Appropriate Git tools installed - [TortoiseGit](https://code.google.com/p/tortoisegit/) is pretty good for a relatively friendly UI, though using [GitHub for Windows](https://help.github.com/articles/set-up-git/) might be simpler and easier to follow online Git-related tutorials/information.
+* Appropriate Git tools installed - [GitHub Desktop](https://help.github.com/articles/set-up-git/) or the Git CLI are probably the way to go.
 
 ## Automato Specific
 * Install [Automato](http://www.dashingstrike.com/Automato/)
