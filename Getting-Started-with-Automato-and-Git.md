@@ -4,7 +4,7 @@
 
 ## Automato Specific
 * Install [Automato](http://www.dashingstrike.com/Automato/)
-* Fork the appropriate repository from [DashingStrike](https://github.com/DashingStrike) (e.g. [ATITD](https://github.com/DashingStrike/Automato-ATITD/fork))
+* Fork the appropriate repository from [DashingStrike](https://github.com/DashingStrike) (e.g. [ATITD10](https://github.com/DashingStrike/Automato-ATITD10/fork))
 * In the `Automato/games` folder (default installation location of `C:\Games\Automato\games`), clone your forked repository.
   * To differentiate it from the one that is automatically updated, you probably want to name it like `<game>.git` such as `ATITD.git`.
   * If you are forking the `common` repository, you must first delete the installed `common` folder and place your fork under the same name (Automato currently only automatically looks for a folder named `common`).
