@@ -155,7 +155,10 @@ In general, avoid when possible because chat state and settings may interfere wi
 > Equivalent to lsAnalyzeCustom(minsize, maxsize, debug, relevant_radius, 0x8D7979FF, 0xB39FA9FF, true);  In older versions the min/max colors were 0xE2D7CAFF/0xE9E4D7FF
 
 **[l,t,r,b] srGetWindowBorders(int x, int y, int border_width)**
-> Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
+>Returns the bounds of the in-game window surrounding (x, y). It may return odd results if (x, y) is not inside an in-game window or if the window that (x, y) is over is behind other windows. The result looks at the screen as of the last time srReadScreen() was called.
+>A border is defined by any pixel found in the range specified by srSetWindowBorderColorRange()
+>The optional border_width is added in all dimensions - pass in 3 to match ATITD T8 behavior, or leave off to get a tight/exact bounds
+>Use getWindowBorders() instead as it returns a standard Box rather than a bounds.
 
 > A border is defined by any pixel found in the range specified by srSetWindowBorderColorRange()
 
@@ -180,6 +183,15 @@ In general, avoid when possible because chat state and settings may interfere wi
 
 **void srSetWindowInvertColorRange(int color_min, int color_max)**
 >Sets the colors that srStripRegion/Screen() looks for to decide it should invert (and treat as background when stripping)
+
+**U32 srWindowGetStyle()**
+>On Windows, gets the GWL_STYLE value of the captured window.  If this is equal to 0x96000000 (fullscreen), on Windows 10, screen capture may not work reliably
+
+**void srWindowSetStyle(U32 style)**
+>On Windows, sets the GWL_STYLE value of teh captured window
+
+** void srSetCaptureMode(int mode)**
+>On Windows, changes between different capture modes for debugging and performance testing. 0 (default)=PrintWindow() 1=BitBlt()
 
 ### Text Parsing (library, ATITD-specific) 
 
