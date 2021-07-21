@@ -8,7 +8,7 @@ Join the [Automato Discord](https://discord.gg/XVUdwy8) to interact with other s
 
 To contact the authors, please use the [issues](https://github.com/DashingStrike/Automato/issues) page or find more information on the [Official Web Site](http://www.dashingstrike.com/Automato/).
 ### Table of Contents
-* [[General Philosphy]]
+* [[General Philosophy]]
 * [[Scripting Reference]]
 * [[User Interface]]
 * [[Common Library Functions]]
