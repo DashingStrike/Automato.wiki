@@ -28,7 +28,7 @@ Most of the settings in there do not apply to Automato, however the following ma
 #define VK_RMENU          165
 ```
 
-To change this setting, for example, to use on the right shift/control/alt keys, replace the three appropriate entries (probably at the bottom) of Settings.txt with this:
+To change this setting, for example, to use only the right shift/control/alt keys, replace the three appropriate entries (probably at the bottom) of Settings.txt with this:
 ```
 Pair
 	K keycode_shift
