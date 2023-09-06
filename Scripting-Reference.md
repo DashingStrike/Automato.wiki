@@ -33,6 +33,9 @@ The functions with neither an sr or ls prefix are lua-script library functions (
 **string lsScriptName()**
 > Returns the name of the currently running script.
 
+**void lsGetUtcNowString()**
+> Returns a string representing the current date (UTC) in the format 'YYYY-MM-DD hh:mm:ss'
+
 ### Sending Mouse Input 
 **void srClickMouse(int x, int y, bool bRightClick)**
 > Moves mouse cursor (x, y) and sends a click event.
