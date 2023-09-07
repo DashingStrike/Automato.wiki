@@ -62,6 +62,11 @@ The functions with neither an sr or ls prefix are lua-script library functions (
 > Get the current mouse position.
 > Use getMousePos() instead as it returns a standard Vec2 (Point) rather than two integers.
 
+**void srMouseWheel(int step, bool directionUp)**
+> Send mousewheel scroll event to captured window. Automato v2.70+
+> step is the number of times to send the minimum scroll amount. directionUp = rolling the wheel forward.
+> The captured window needs to be the active window. This can be useful for setting the camera position during macro setup.
+
 ### Sending Keyboard Input 
 In general, avoid when possible because chat state and settings may interfere with it.
 
